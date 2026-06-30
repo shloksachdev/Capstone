@@ -1,0 +1,18 @@
+policies:
+  - name: High-Stakes Financial Actions
+    description: Protects against unauthorized reallocation of user funds or aggressive budget cuts without explicit consent.
+    rules:
+      - rule: No budget reallocations or movement of funds without explicit Human-In-The-Loop (HITL) approval.
+        enforcement: strict
+      - rule: A plain-English summary (The Vibe Diff) of the proposed changes must be presented to the user before confirmation.
+        enforcement: strict
+      - rule: The agent must verify that the intent to execute a high-stakes action matches the user's explicit request.
+        enforcement: strict
+
+  - name: Data Access & Egress Governance
+    description: Secures access to historical transaction data and external API calls.
+    rules:
+      - rule: Do not query or upload transaction data to any external server other than the designated MCP server or secure local environment.
+        enforcement: strict
+      - rule: Ensure all dynamically generated code for cash flow prediction runs in an ephemeral execution environment (sandbox).
+        enforcement: strict

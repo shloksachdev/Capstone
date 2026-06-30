@@ -46,3 +46,4 @@ ENV/
 
 # Logs
 *.log
+*.pdf
